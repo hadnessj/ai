@@ -4,8 +4,8 @@
 /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, cut all presentation slides and survey chrome so every pixel serves the 13-prompt handbook */
 /* Hallmark · dropped #problem, #goal, #comparison, #survey, #scenarios, comparison, feedback-text, goal, panel-check, panel-practice, panel-seminar, panel-topic, problem, scenarios, survey, survey-form, survey-status, tab-check, tab-practice, tab-seminar, tab-topic, usefulness, understanding, feedback · user asked for a finished dark product without presentation slides or survey questions */
 /* Hallmark · waive 42 · floating-pill nav and letter-close footer · Vantage dark instrument chrome matches the prompt catalog */
-@import url("./tokens.css?v=7");
-@import url("./base.css?v=7");
+@import url("./tokens.css?v=8");
+@import url("./base.css?v=8");
 
 body {
   font-weight: 300;
@@ -756,6 +756,10 @@ nav,
     display: none;
   }
 
+  .hero-visual {
+    display: none;
+  }
+
   .hero,
   .rules-grid,
   .guide-grid,
@@ -784,8 +788,20 @@ nav,
 }
 
 @media (max-width: 40rem) {
+  .site-header {
+    top: var(--space-xs);
+    padding-inline: var(--space-xs);
+  }
+
   .header-pill {
-    padding-left: var(--space-md);
+    min-height: 52px;
+    padding: var(--space-2xs) var(--space-xs) var(--space-2xs) var(--space-md);
+  }
+
+  .nav-cta {
+    min-height: 44px;
+    padding: 0 var(--space-md);
+    font-size: var(--text-xs);
   }
 
   .hero {
@@ -793,12 +809,42 @@ nav,
     padding-bottom: var(--space-xl);
   }
 
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions .btn,
+  .panel-actions .btn,
+  .footer-print {
+    width: 100%;
+  }
+
   .legend-strip {
     grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-sm) var(--space-md);
+    margin-top: var(--space-lg);
   }
 
   .chapter-tabs {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-xs);
+  }
+
+  .chapter-tab {
+    white-space: normal;
+    line-height: 1.25;
+    font-size: var(--text-xs);
+    padding: var(--space-xs) var(--space-sm);
+  }
+
+  .subprompt-btn {
+    white-space: normal;
+    line-height: 1.3;
+    grid-template-columns: 2rem minmax(0, 1fr);
+  }
+
+  .subprompt-tags {
+    grid-column: 2;
   }
 
   .prompt-panel,
@@ -806,6 +852,16 @@ nav,
   .prompt-detail,
   .workflow-card {
     padding: var(--space-lg);
+  }
+
+  .chat-bubble {
+    padding: var(--space-sm) var(--space-md);
+    max-width: 100%;
+  }
+
+  .footer-actions {
+    width: 100%;
+    gap: var(--space-md);
   }
 }
 
