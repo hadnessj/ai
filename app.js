@@ -208,8 +208,6 @@
 
   const chapterTabs = Array.from(document.querySelectorAll('.chapter-tab'));
   const filterBtns = Array.from(document.querySelectorAll('.material-filters .filter-btn'));
-  const subjectInput = document.getElementById('subject-input');
-  const topicInput = document.getElementById('topic-input');
   const subpromptList = document.getElementById('subprompt-list');
   const detailTitle = document.getElementById('detail-title');
   const detailMaterials = document.getElementById('detail-materials');
@@ -254,19 +252,6 @@
     helper.select();
     document.execCommand('copy');
     document.body.removeChild(helper);
-  };
-
-  const applyTopicSubstitution = (text) => {
-    const subject = subjectInput ? subjectInput.value.trim() : '';
-    const topic = topicInput ? topicInput.value.trim() : '';
-    let result = text;
-    if (subject) {
-      result = result.replace(/\[дисциплина\]/g, subject);
-    }
-    if (topic) {
-      result = result.replace(/\[тема\]/g, topic);
-    }
-    return result;
   };
 
   const renderHighlightedPrompt = (container, text) => {
@@ -386,7 +371,7 @@
 
     const key = getPromptKey(item);
     const saved = editedPrompts.get(key);
-    const formattedPrompt = saved !== undefined ? saved : applyTopicSubstitution(content.prompt);
+    const formattedPrompt = saved !== undefined ? saved : content.prompt;
     renderHighlightedPrompt(detailPromptText, formattedPrompt);
     renderExampleBlocks(detailExampleText, content.example);
   };
@@ -438,18 +423,6 @@
       renderDetail();
     });
   });
-
-  if (subjectInput) {
-    subjectInput.addEventListener('input', () => {
-      renderDetail();
-    });
-  }
-
-  if (topicInput) {
-    topicInput.addEventListener('input', () => {
-      renderDetail();
-    });
-  }
 
   if (detailPromptText) {
     detailPromptText.addEventListener('input', () => {

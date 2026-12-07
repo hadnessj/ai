@@ -2,10 +2,10 @@
  * hero: Banner · nav: edge-aligned · footer: index-columns · imagery: none · signature: printed almanac sheet index in hero
  * axes: mid/grotesk-sans/chromatic-magenta · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, swapped dark Vantage 3D cloud for an Almanac printed sheet index on cool slate stock */
-/* Hallmark · dropped #vantage-cloud, vantage-cloud · replaced Vantage dark canvas with Almanac printed sheet index */
+/* Hallmark · dropped #vantage-cloud, vantage-cloud, #topic-input, topic-input · replaced Vantage dark canvas with Almanac printed sheet index and removed quick-fill inputs */
 /* Hallmark · waive 42 · edge-aligned nav and index-columns footer · Almanac reference book chrome */
-@import url("./tokens.css?v=14");
-@import url("./base.css?v=14");
+@import url("./tokens.css?v=15");
+@import url("./base.css?v=15");
 
 ::selection {
   background: var(--color-accent);
@@ -593,49 +593,11 @@ nav,
   color: var(--color-accent);
 }
 
-.toolbar-filters {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: var(--space-md);
-}
-
-.quick-fields {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-sm);
-  flex: 1 1 360px;
-  max-width: 30rem;
-}
-
-.topic-field {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-  min-width: 0;
-}
-
-.topic-field label {
-  font-size: var(--text-xs);
-  color: var(--color-muted);
-}
-
-.topic-field input {
-  width: 100%;
-  min-height: 44px;
-  padding: var(--space-xs) var(--space-sm);
-  border: var(--rule-hair) solid var(--color-muted);
-  border-radius: var(--radius-card);
-  background: var(--color-sheet);
-  color: var(--color-ink);
-  font-size: var(--text-sm);
-}
-
 .material-filters {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, max-content));
   gap: var(--space-xs);
+  align-items: center;
 }
 
 .filter-btn {
@@ -915,6 +877,10 @@ nav,
   .chapter-tabs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-xs);
+  }
+
+  .material-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .chapter-tab {
