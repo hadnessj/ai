@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ИИ как помощник в учёбе</title>
+  <meta name="description" content="Рабочая памятка с 13 готовыми промптами для подготовки к семинарам, разбора сложных тем, проверки ответов и устной тренировки.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght,CRSV,SHRP@200..500,0,0..100&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=4">
+  <script src="./app.js?v=4" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="site-header">
+    <div class="header-pill container">
+      <a class="wordmark" href="#top">ИИ в учёбе</a>
+      <nav class="site-nav" aria-label="Навигация по памятке">
+        <a href="#before">Перед началом</a>
+        <a href="#guide">Путеводитель</a>
+        <a href="#catalog">Промпты</a>
+        <a href="#workflow">Сверка</a>
+      </nav>
+      <a class="btn nav-cta" href="#catalog">Выбрать промпт</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero container">
+      <div class="hero-copy">
+        <h1>ИИ как помощник в учёбе</h1>
+        <p class="lead">13 готовых промптов для подготовки к семинарам, разбора сложных тем, проверки своих ответов и устной тренировки без готовых шпаргалок.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#catalog">Открыть промпты</a>
+          <a class="btn btn--line" href="#guide">Промпт-путеводитель</a>
+        </div>
+
+        <div class="legend-strip ticks" aria-label="Условные обозначения материалов">
+          <div class="legend-item">
+            <svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="1.5" y="2.5" width="13" height="11" stroke="currentColor" stroke-width="1.25"/>
+              <circle cx="5.2" cy="6" r="1.1" fill="currentColor"/>
+              <path d="M2.5 11.5L6.2 8.2L9.2 10.7L11.3 8.8L13.5 11.5" stroke="currentColor" stroke-width="1.25"/>
+            </svg>
+            <span>Фото или скриншот</span>
+          </div>
+          <div class="legend-item">
+            <svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2 3.5H7.2C7.7 3.5 8 3.8 8 4.3V13C8 12.5 7.7 12.2 7.2 12.2H2V3.5Z" stroke="currentColor" stroke-width="1.25"/>
+              <path d="M14 3.5H8.8C8.3 3.5 8 3.8 8 4.3V13C8 12.5 8.3 12.2 8.8 12.2H14V3.5Z" stroke="currentColor" stroke-width="1.25"/>
+            </svg>
+            <span>Учебник или материалы</span>
+          </div>
+          <div class="legend-item">
+            <svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3.5 2H9.5L12.5 5V14H3.5V2Z" stroke="currentColor" stroke-width="1.25"/>
+              <path d="M5.5 8H10.5M5.5 10.8H9.2" stroke="currentColor" stroke-width="1.25"/>
+            </svg>
+            <span>Текст или документ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="cloud-frame ticks">
+          <canvas id="vantage-cloud" width="640" height="480" aria-hidden="true"></canvas>
+          <div class="cloud-caption">
+            <span>4 сценария</span>
+            <span class="num">13 <span class="u">шаблонов</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="before" class="band-quiet">
+      <div class="container section-inner">
+        <div class="section-head">
+          <h2>Перед началом</h2>
+          <p class="section-sub">Четыре правила работы с шаблонами, чтобы нейросеть помогала учиться, а не подменяла вашу подготовку.</p>
+        </div>
+
+        <div class="rules-grid">
+          <article class="rule-row">
+            <h3 class="rule-title">Сверяйте ответы с источниками</h3>
+            <p>ИИ может ошибаться, даже если отвечает уверенно. Проверяйте по материалам преподавателя определения, даты, цитаты, ссылки и номера страниц.</p>
+          </article>
+          <article class="rule-row">
+            <h3 class="rule-title">Используйте фронтирные модели</h3>
+            <p>Шаблоны проверены в ChatGPT и рассчитаны на продвинутые модели. В GigaChat или Алисе качество ответов может быть ниже; перед отправкой фото или учебника проверьте, читает ли модель файл.</p>
+          </article>
+          <article class="rule-row">
+            <h3 class="rule-title">Текст и голосовой диалог</h3>
+            <p>Промпты подходят для обычного чата и живого голоса (ChatGPT Live, Gemini Live, Grok Voice). Голосовой режим особенно полезен для семинаров, устных экзаменов и языков.</p>
+          </article>
+          <article class="rule-row">
+            <h3 class="rule-title">Настраивайте под свои задачи</h3>
+            <p>Все шаблоны можно редактировать и подстраивать под свой предмет, требования преподавателя и удобный формат работы.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="guide" class="container section-inner">
+      <div class="section-head">
+        <h2>С чего начать: промпт-путеводитель</h2>
+        <p class="section-sub">Скопируйте путеводитель в чат и подставьте свои данные вместо текста в квадратных скобках, если не знаете, какой шаблон выбрать.</p>
+      </div>
+
+      <div class="guide-grid">
+        <div class="prompt-panel ticks">
+          <div class="panel-header">
+            <h3>Промпт-путеводитель</h3>
+            <span class="panel-note">Выбор подситуации и списка вложений</span>
+          </div>
+
+          <p class="prompt-body" id="guide-prompt-text">Выбери один промпт из памятки. Задача: [что хочу сделать]. Предмет и тема: [предмет, тема]. К занятию нужно: [результат]. Материалы: [тема, текст вопроса, фото задания, конспект, глава или учебник]. Черновик: [есть или нет]. Время: [минуты]. Оглавление: [вставь пункты 1-4 с номерами и названиями подситуаций]. Если данных для выбора не хватает, задай один уточняющий вопрос и дождись ответа. Иначе назови номер и точное название подситуации. Одним предложением объясни выбор, затем перечисли поля и вложения. Учебное задание пока не выполняй.</p>
+
+          <label class="toggle-check" for="include-toc-toggle">
+            <input type="checkbox" id="include-toc-toggle" checked>
+            <span>При копировании автоматически подставить полное оглавление 1-4</span>
+          </label>
+
+          <div class="panel-actions">
+            <button type="button" class="btn" id="copy-guide-btn">Скопировать путеводитель</button>
+            <span class="status-line" id="guide-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <aside class="example-panel ticks" aria-label="Пример ответа ИИ на путеводитель">
+          <h3>Возможный ответ ИИ</h3>
+          <div class="chat-reply">
+            <div class="chat-bubble example-body">
+              <p>Подойдёт <strong>1.2) «Разобрать список вопросов с фото»</strong>.</p>
+              <p>У тебя есть снимок, и сначала нужно понять, о чём спрашивает преподаватель.</p>
+              <ul>
+                <li>Прикрепи фото</li>
+                <li>Укажи предмет и номера вопросов</li>
+                <li>Для всего листа напиши «все читаемые»</li>
+              </ul>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="catalog" class="container section-inner">
+      <div class="section-head">
+        <h2>Каталог промптов</h2>
+        <p class="section-sub">Выберите раздел, отфильтруйте по материалам и скопируйте готовый шаблон в чат.</p>
+      </div>
+
+      <div class="catalog-toolbar">
+        <div class="chapter-tabs" role="tablist" aria-label="Разделы памятки">
+          <button type="button" role="tab" class="chapter-tab" id="ch-tab-1" aria-selected="true" data-chapter="1">
+            <span class="num">01</span> Подготовка к семинару
+          </button>
+          <button type="button" role="tab" class="chapter-tab" id="ch-tab-2" aria-selected="false" data-chapter="2" tabindex="-1">
+            <span class="num">02</span> Сложная тема
+          </button>
+          <button type="button" role="tab" class="chapter-tab" id="ch-tab-3" aria-selected="false" data-chapter="3" tabindex="-1">
+            <span class="num">03</span> Проверка ответа
+          </button>
+          <button type="button" role="tab" class="chapter-tab" id="ch-tab-4" aria-selected="false" data-chapter="4" tabindex="-1">
+            <span class="num">04</span> Тренировка
+          </button>
+        </div>
+
+        <div class="toolbar-filters">
+          <div class="topic-field">
+            <label for="topic-input">Предмет и тема (подставится в скобки)</label>
+            <input id="topic-input" type="text" placeholder="Например: конституционное право, федерализм" autocomplete="off">
+          </div>
+
+          <div class="material-filters" role="group" aria-label="Фильтр по вложениям">
+            <button type="button" class="filter-btn is-active" data-filter="all">Все</button>
+            <button type="button" class="filter-btn" data-filter="photo">Фото</button>
+            <button type="button" class="filter-btn" data-filter="book">Учебник</button>
+            <button type="button" class="filter-btn" data-filter="doc">Текст</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="catalog-workbench">
+        <div class="subprompt-list" id="subprompt-list" aria-label="Подситуации выбранного раздела">
+          <button type="button" class="subprompt-btn is-active" data-prompt-id="1.1">
+            <span class="subprompt-code num">1.1</span>
+            <span class="subprompt-name">Составить план подготовки</span>
+          </button>
+          <button type="button" class="subprompt-btn" data-prompt-id="1.2">
+            <span class="subprompt-code num">1.2</span>
+            <span class="subprompt-name">Разобрать список вопросов с фото</span>
+            <span class="subprompt-tags">Фото</span>
+          </button>
+          <button type="button" class="subprompt-btn" data-prompt-id="1.3">
+            <span class="subprompt-code num">1.3</span>
+            <span class="subprompt-name">Построить короткий устный ответ</span>
+            <span class="subprompt-tags">Текст</span>
+          </button>
+        </div>
+
+        <article class="prompt-detail ticks" id="prompt-detail" aria-live="polite">
+          <div class="detail-top">
+            <div>
+              <h3 id="detail-title">1.1) Составить план подготовки</h3>
+              <p class="detail-materials" id="detail-materials">Материалы: текст задания, тема, лимит времени</p>
+            </div>
+            <div class="mode-switch" id="voice-mode-switch" hidden>
+              <button type="button" class="filter-btn is-active" data-voice-mode="voice">С голосовым вводом</button>
+              <button type="button" class="filter-btn" data-voice-mode="silent">Без голосового ввода</button>
+            </div>
+          </div>
+
+          <div class="detail-prompt-wrap">
+            <p class="field-caption">Промпт</p>
+            <p class="prompt-body" id="detail-prompt-text">Готовлюсь к семинару по [дисциплина]. Время: [время в минутах]. Тема: [тема]. Вопросы преподавателя: [список или «пока нет»]. Обязательное чтение: [список или «не задано»]. Дай план из 3-4 шагов. Для каждого укажи время и что записать на бумаге или в конспекте. Уложись в общий лимит. Сохрани порядок и номера вопросов. Если время позволяет, оставь не менее 5 минут на устный ответ без чата. Если вопросов нет, пометь план как предварительный.</p>
+          </div>
+
+          <div class="panel-actions">
+            <button type="button" class="btn" id="copy-catalog-btn">Скопировать промпт</button>
+            <span class="status-line" id="catalog-status" role="status" aria-live="polite"></span>
+          </div>
+
+          <div class="detail-example">
+            <p class="field-caption">Возможный ответ ИИ</p>
+            <div class="chat-reply">
+              <div class="chat-bubble example-body" id="detail-example-text">
+                <p>Вот как за 30 минут подготовиться по теме «Федерализм»:</p>
+                <ol>
+                  <li><strong>Первые 5 минут:</strong> выпиши понятия «федерация» и «субъект федерации».</li>
+                  <li><strong>Следующие 10 минут:</strong> составь по заданному чтению схему полномочий.</li>
+                  <li><strong>Ещё 10 минут:</strong> набросай тезисы к вопросам 1 и 2.</li>
+                  <li><strong>Последние 5 минут:</strong> оставь на устный ответ на вопрос 2.</li>
+                </ol>
+                <p>Отметь, где пришлось подглядывать.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="workflow" class="band-quiet">
+      <div class="container section-inner">
+        <div class="section-head">
+          <h2>Материалы и сверка ответа</h2>
+          <p class="section-sub">Как подготовить вложения для точного ответа и проверить, что материал действительно усвоен.</p>
+        </div>
+
+        <div class="workflow-grid">
+          <article class="workflow-card ticks">
+            <h3>Какие материалы подготовить</h3>
+            <ul class="workflow-list">
+              <li><strong>Текст.</strong> Если хватает текста, укажите тему, условие и требования преподавателя. Свой черновик добавьте сразу, если успели его написать.</li>
+              <li><strong>Фото или скриншот.</strong> Проверьте, читаются ли номера и подписи. На снимок карты или схемы обязательно должна попасть легенда, если она есть.</li>
+              <li><strong>Учебник или PDF.</strong> Укажите автора, название и нужные страницы. Если модель не видит раздел в большом файле, отправьте главу или нужные страницы отдельно.</li>
+            </ul>
+          </article>
+
+          <article class="workflow-card ticks">
+            <h3>Как сверить ответ</h3>
+            <ul class="workflow-list">
+              <li><strong>Проверка по источнику.</strong> Откройте указанный фрагмент учебника и убедитесь, что он действительно подтверждает весь ответ нейросети.</li>
+              <li><strong>Устный пересказ без чата.</strong> Закройте окно ИИ и объясните тему своими словами вслух.</li>
+              <li><strong>Работа с пробелами.</strong> Если запнётесь, попросите одну короткую подсказку и повторите попытку самостоятельно. Номера страниц в примерах памятки условные.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <div class="footer-row">
+      <p class="footer-note">Все промпты можно редактировать и подстраивать под свой предмет и формат занятия.</p>
+      <div class="footer-actions">
+        <a href="#top">Наверх</a>
+        <a href="#guide">Путеводитель</a>
+        <a href="#catalog">Каталог</a>
+        <button type="button" class="btn btn--line footer-print" data-print-pdf>Сохранить в PDF</button>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
