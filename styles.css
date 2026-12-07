@@ -4,8 +4,8 @@
 /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, cut all presentation slides and survey chrome so every pixel serves the 13-prompt handbook */
 /* Hallmark · dropped #problem, #goal, #comparison, #survey, #scenarios, comparison, feedback-text, goal, panel-check, panel-practice, panel-seminar, panel-topic, problem, scenarios, survey, survey-form, survey-status, tab-check, tab-practice, tab-seminar, tab-topic, usefulness, understanding, feedback · user asked for a finished dark product without presentation slides or survey questions */
 /* Hallmark · waive 42 · floating-pill nav and letter-close footer · Vantage dark instrument chrome matches the prompt catalog */
-@import url("./tokens.css?v=4");
-@import url("./base.css?v=4");
+@import url("./tokens.css?v=5");
+@import url("./base.css?v=5");
 
 body {
   font-weight: 300;
@@ -292,8 +292,27 @@ nav,
   padding-bottom: var(--space-lg);
 }
 
-.rule-title {
+.rule-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
   margin-bottom: var(--space-xs);
+}
+
+.rule-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.rule-icon {
+  display: block;
+}
+
+.rule-title {
+  margin-bottom: 0;
 }
 
 /* Guide section */
