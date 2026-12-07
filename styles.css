@@ -4,8 +4,8 @@
 /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, swapped dark Vantage 3D cloud for an Almanac printed sheet index on cool slate stock */
 /* Hallmark · dropped #vantage-cloud, vantage-cloud, #topic-input, topic-input · replaced Vantage dark canvas with Almanac printed sheet index and removed quick-fill inputs */
 /* Hallmark · waive 42 · edge-aligned nav and index-columns footer · Almanac reference book chrome */
-@import url("./tokens.css?v=15");
-@import url("./base.css?v=15");
+@import url("./tokens.css?v=16");
+@import url("./base.css?v=16");
 
 ::selection {
   background: var(--color-accent);
@@ -156,6 +156,12 @@ nav,
 .btn--primary:hover {
   background: var(--color-accent-2);
   border-color: var(--color-accent-2);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
 }
 
 .nav-cta {
@@ -403,7 +409,12 @@ nav,
   color: var(--color-paper);
 }
 
-.band--ink .status-line {
+.band--ink .edit-hint {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+.status-line {
   color: var(--color-sheet);
 }
 
@@ -479,6 +490,11 @@ nav,
   align-items: center;
   gap: var(--space-md);
   margin-top: var(--space-lg);
+}
+
+.edit-hint {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
 }
 
 .status-line {
@@ -759,6 +775,12 @@ nav,
 .workflow-list strong {
   color: var(--color-ink);
   font-weight: 500;
+}
+
+.workflow-note {
+  margin-top: var(--space-md);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
 }
 
 /* Footer: Index columns */

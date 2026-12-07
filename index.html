@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&family=Onest:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=15">
-  <script src="./app.js?v=15" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=16">
+  <script src="./app.js?v=16" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -20,10 +20,12 @@
       <nav class="site-nav" aria-label="Навигация по памятке">
         <a href="#before">Перед началом</a>
         <a href="#guide">Путеводитель</a>
-        <a href="#catalog">Промпты</a>
         <a href="#workflow">Сверка</a>
       </nav>
-      <a class="btn btn--primary nav-cta" href="#catalog">Выбрать промпт</a>
+      <div class="header-actions">
+        <button type="button" class="btn nav-cta" data-print-pdf>Сохранить в PDF</button>
+        <a class="btn btn--primary nav-cta" href="#catalog">Выбрать промпт</a>
+      </div>
     </div>
   </header>
 
@@ -31,7 +33,7 @@
     <section id="top" class="hero container">
       <div class="hero-copy">
         <h1>ИИ как помощник в учёбе</h1>
-        <p class="lead">13 готовых промптов для подготовки к семинарам, разбора сложных тем, проверки своих ответов и устной тренировки без готовых шпаргалок.</p>
+        <p class="lead">13 промптов для подготовки к семинарам, разбора сложных тем, проверки своих ответов и устной тренировки без готовых шпаргалок.</p>
         <div class="hero-actions">
           <a class="btn btn--primary" href="#catalog">Открыть промпты</a>
           <a class="btn" href="#guide">Промпт-путеводитель</a>
@@ -100,7 +102,7 @@
 
         <article class="rule-row rule-row--right">
           <div class="rule-body">
-            <h3 class="rule-title">Используйте фронтирные модели</h3>
+            <h3 class="rule-title">Используйте передовые модели</h3>
             <p>Шаблоны проверены в ChatGPT и рассчитаны на продвинутые модели. В GigaChat или Алисе качество ответов может быть ниже; перед отправкой фото или учебника проверьте, читает ли модель файл.</p>
           </div>
           <span class="rule-side-icon rule-side-icon--ai" aria-hidden="true">
@@ -119,7 +121,7 @@
           </span>
           <div class="rule-body">
             <h3 class="rule-title">Текст и голосовой диалог</h3>
-            <p>Промпты подходят для обычного чата и живого голоса (ChatGPT Live, Gemini Live, Grok Voice). Голосовой режим особенно полезен для семинаров, устных экзаменов и языков.</p>
+            <p>Промпты подходят для обычного чата и живого голоса (ChatGPT Voice, Gemini Live, Grok Voice). Голосовой режим особенно полезен для семинаров, устных экзаменов и языков.</p>
           </div>
         </article>
 
@@ -154,11 +156,11 @@
               <span class="panel-note">Можно редактировать прямо в поле</span>
             </div>
 
-            <div class="prompt-body" id="guide-prompt-text" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-label="Текст промпта-путеводителя">Выбери один промпт из памятки (https://hadnessj.github.io/ai/). Задача: [что хочу сделать]. Предмет и тема: [предмет, тема]. К занятию нужно: [результат]. Материалы: [тема, текст вопроса, фото задания, конспект, глава или учебник]. Черновик: [есть или нет]. Время: [минуты]. Оглавление: [вставь пункты 1-4 с номерами и названиями подситуаций]. Если данных для выбора не хватает, задай один уточняющий вопрос и дождись ответа. Иначе назови номер и точное название подситуации. Одним предложением объясни выбор, затем перечисли поля и вложения. Учебное задание пока не выполняй.</div>
+            <div class="prompt-body" id="guide-prompt-text" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-label="Текст промпта-путеводителя">Выбери один промпт из памятки. Задача: [что хочу сделать]. Предмет и тема: [предмет, тема]. К занятию нужно: [результат]. Материалы: [тема, текст вопроса, фото задания, конспект, глава или учебник]. Черновик: [есть или нет]. Время: [минуты]. Оглавление: [вставь пункты 1–4 с номерами и названиями подситуаций]. Если данных для выбора не хватает, задай один уточняющий вопрос и дождись ответа. Иначе назови номер и точное название подситуации. Одним предложением объясни выбор, затем напиши, какие из моих материалов лучше приложить к этому промпту. Учебное задание пока не выполняй.</div>
 
             <label class="toggle-check" for="include-toc-toggle">
               <input type="checkbox" id="include-toc-toggle" checked>
-              <span>При копировании автоматически подставить полное оглавление 1-4</span>
+              <span>При копировании автоматически подставить полное оглавление 1–4</span>
             </label>
 
             <div class="panel-actions">
@@ -172,7 +174,7 @@
             <h3>Возможный ответ ИИ</h3>
             <div class="chat-reply">
               <div class="chat-bubble chat-bubble--dark example-body">
-                <p>Подойдёт <strong>1.2) «Разобрать список вопросов с фото»</strong>.</p>
+                <p>Подойдёт <strong>1.2 «Разобрать список вопросов с фото»</strong>.</p>
                 <p>У тебя есть снимок, и сначала нужно понять, о чём спрашивает преподаватель.</p>
                 <ul>
                   <li>Прикрепи фото</li>
@@ -238,7 +240,7 @@
           <article class="prompt-detail" id="prompt-detail" aria-live="polite">
             <div class="detail-top">
               <div>
-                <h3 id="detail-title">1.1) Составить план подготовки</h3>
+                <h3 id="detail-title">1.1 Составить план подготовки</h3>
                 <p class="detail-materials" id="detail-materials">Материалы: тема, время и список вопросов</p>
               </div>
               <div class="mode-switch" id="voice-mode-switch" hidden>
@@ -249,12 +251,13 @@
 
             <div class="detail-prompt-wrap">
               <p class="field-caption">Промпт (можно редактировать прямо здесь)</p>
-              <div class="prompt-body" id="detail-prompt-text" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-label="Текст выбранного промпта">Готовлюсь к семинару по [дисциплина]. Время: [время в минутах]. Тема: [тема]. Вопросы преподавателя: [список или «пока нет»]. Обязательное чтение: [список или «не задано»]. Дай план из 3-4 шагов. Для каждого укажи время и что записать на бумаге или в конспекте. Уложись в общий лимит. Сохрани порядок и номера вопросов. Если время позволяет, оставь не менее 5 минут на устный ответ без чата. Если вопросов нет, пометь план как предварительный.</div>
+              <div class="prompt-body" id="detail-prompt-text" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-label="Текст выбранного промпта">Готовлюсь к семинару по [дисциплина]. Время: [время в минутах]. Тема: [тема]. Вопросы преподавателя: [список или «пока нет»]. Обязательное чтение: [список или «не задано»]. Дай план из 3–4 шагов. Для каждого укажи время и что записать на бумаге или в конспекте. Уложись в общий лимит. Сохрани порядок и номера вопросов. Если время позволяет, оставь не менее 5 минут на устный ответ без чата. Если вопросов нет, пометь план как предварительный.</div>
             </div>
 
             <div class="panel-actions">
               <button type="button" class="btn btn--primary" id="copy-catalog-btn">Скопировать промпт</button>
               <button type="button" class="btn" id="reset-catalog-btn">Сбросить</button>
+              <span class="edit-hint">правки сохраняются при переключении</span>
               <span class="status-line" id="catalog-status" role="status" aria-live="polite"></span>
             </div>
 
@@ -300,8 +303,9 @@
             <ul class="workflow-list">
               <li><strong>Проверка по источнику.</strong> Откройте указанный фрагмент учебника и убедитесь, что он действительно подтверждает весь ответ нейросети.</li>
               <li><strong>Устный пересказ без чата.</strong> Закройте окно ИИ и объясните тему своими словами вслух.</li>
-              <li><strong>Работа с пробелами.</strong> Если запнётесь, попросите одну короткую подсказку и повторите попытку самостоятельно. Номера страниц в примерах памятки условные.</li>
+              <li><strong>Работа с пробелами.</strong> Если запнётесь, попросите одну короткую подсказку и повторите попытку самостоятельно.</li>
             </ul>
+            <p class="workflow-note">Номера страниц в примерах памятки условные.</p>
           </article>
         </div>
       </div>
