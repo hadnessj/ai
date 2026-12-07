@@ -4,8 +4,8 @@
 /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, swapped dark Vantage 3D cloud for an Almanac printed sheet index on cool slate stock */
 /* Hallmark · dropped #vantage-cloud, vantage-cloud · replaced Vantage dark canvas with Almanac printed sheet index */
 /* Hallmark · waive 42 · edge-aligned nav and index-columns footer · Almanac reference book chrome */
-@import url("./tokens.css?v=11");
-@import url("./base.css?v=11");
+@import url("./tokens.css?v=12");
+@import url("./base.css?v=12");
 
 ::selection {
   background: var(--color-accent);
