@@ -208,6 +208,7 @@
 
   const chapterTabs = Array.from(document.querySelectorAll('.chapter-tab'));
   const filterBtns = Array.from(document.querySelectorAll('.material-filters .filter-btn'));
+  const subjectInput = document.getElementById('subject-input');
   const topicInput = document.getElementById('topic-input');
   const subpromptList = document.getElementById('subprompt-list');
   const detailTitle = document.getElementById('detail-title');
@@ -256,12 +257,16 @@
   };
 
   const applyTopicSubstitution = (text) => {
-    const raw = topicInput ? topicInput.value.trim() : '';
-    if (!raw) return text;
-    return text
-      .replace(/\[дисциплина\]/g, raw)
-      .replace(/\[тема\]/g, raw)
-      .replace(/\[предмет, тема\]/g, raw);
+    const subject = subjectInput ? subjectInput.value.trim() : '';
+    const topic = topicInput ? topicInput.value.trim() : '';
+    let result = text;
+    if (subject) {
+      result = result.replace(/\[дисциплина\]/g, subject);
+    }
+    if (topic) {
+      result = result.replace(/\[тема\]/g, topic);
+    }
+    return result;
   };
 
   const renderHighlightedPrompt = (container, text) => {
@@ -433,6 +438,12 @@
       renderDetail();
     });
   });
+
+  if (subjectInput) {
+    subjectInput.addEventListener('input', () => {
+      renderDetail();
+    });
+  }
 
   if (topicInput) {
     topicInput.addEventListener('input', () => {

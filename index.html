@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&family=Onest:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=13">
-  <script src="./app.js?v=13" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=14">
+  <script src="./app.js?v=14" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -210,9 +210,15 @@
           </div>
 
           <div class="toolbar-filters">
-            <div class="topic-field">
-              <label for="topic-input">Предмет и тема (подставится в скобки)</label>
-              <input id="topic-input" type="text" placeholder="Например: конституционное право, федерализм" autocomplete="off">
+            <div class="quick-fields">
+              <div class="topic-field">
+                <label for="subject-input">Предмет</label>
+                <input id="subject-input" type="text" placeholder="Конституционное право" autocomplete="off">
+              </div>
+              <div class="topic-field">
+                <label for="topic-input">Тема</label>
+                <input id="topic-input" type="text" placeholder="Федерализм" autocomplete="off">
+              </div>
             </div>
 
             <div class="material-filters" role="group" aria-label="Фильтр по вложениям">
