@@ -217,13 +217,27 @@
   const voiceModeSwitch = document.getElementById('voice-mode-switch');
   const voiceModeBtns = Array.from(document.querySelectorAll('[data-voice-mode]'));
   const copyCatalogBtn = document.getElementById('copy-catalog-btn');
+  const resetCatalogBtn = document.getElementById('reset-catalog-btn');
   const catalogStatus = document.getElementById('catalog-status');
 
   const guidePromptEl = document.getElementById('guide-prompt-text');
   const includeTocToggle = document.getElementById('include-toc-toggle');
   const copyGuideBtn = document.getElementById('copy-guide-btn');
+  const resetGuideBtn = document.getElementById('reset-guide-btn');
   const guideStatus = document.getElementById('guide-status');
   const printBtns = Array.from(document.querySelectorAll('[data-print-pdf]'));
+
+  const editedPrompts = new Map();
+  const initialGuideText = guidePromptEl ? guidePromptEl.textContent.trim() : '';
+
+  const getLivePromptText = (el) => {
+    if (!el) return '';
+    return (el.innerText || el.textContent || '').replace(/\r\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+  };
+
+  const getPromptKey = (item) => {
+    return item.hasVoiceModes ? `${item.id}:${activeVoiceMode}` : item.id;
+  };
 
   const copyToClipboard = async (text) => {
     if (navigator.clipboard && window.isSecureContext) {
@@ -365,7 +379,9 @@
       btn.classList.toggle('is-active', btn.dataset.voiceMode === activeVoiceMode);
     });
 
-    const formattedPrompt = applyTopicSubstitution(content.prompt);
+    const key = getPromptKey(item);
+    const saved = editedPrompts.get(key);
+    const formattedPrompt = saved !== undefined ? saved : applyTopicSubstitution(content.prompt);
     renderHighlightedPrompt(detailPromptText, formattedPrompt);
     renderExampleBlocks(detailExampleText, content.example);
   };
@@ -424,10 +440,18 @@
     });
   }
 
+  if (detailPromptText) {
+    detailPromptText.addEventListener('input', () => {
+      const item = PROMPTS.find((p) => p.id === activePromptId) || PROMPTS[0];
+      if (!item) return;
+      editedPrompts.set(getPromptKey(item), getLivePromptText(detailPromptText));
+    });
+  }
+
   if (copyCatalogBtn) {
     copyCatalogBtn.addEventListener('click', async () => {
       if (!detailPromptText) return;
-      const text = detailPromptText.textContent.trim();
+      const text = getLivePromptText(detailPromptText);
       try {
         await copyToClipboard(text);
         copyCatalogBtn.textContent = 'Скопировано';
@@ -442,13 +466,28 @@
     });
   }
 
-  if (guidePromptEl) {
-    renderHighlightedPrompt(guidePromptEl, guidePromptEl.textContent.trim());
+  if (resetCatalogBtn) {
+    resetCatalogBtn.addEventListener('click', () => {
+      const item = PROMPTS.find((p) => p.id === activePromptId) || PROMPTS[0];
+      if (!item) return;
+      editedPrompts.delete(getPromptKey(item));
+      renderDetail();
+      if (catalogStatus) {
+        catalogStatus.textContent = 'Восстановлен исходный шаблон.';
+        window.setTimeout(() => {
+          if (catalogStatus) catalogStatus.textContent = '';
+        }, 2000);
+      }
+    });
+  }
+
+  if (guidePromptEl && initialGuideText) {
+    renderHighlightedPrompt(guidePromptEl, initialGuideText);
   }
 
   if (copyGuideBtn && guidePromptEl) {
     copyGuideBtn.addEventListener('click', async () => {
-      let text = guidePromptEl.textContent.trim();
+      let text = getLivePromptText(guidePromptEl);
       if (includeTocToggle && includeTocToggle.checked) {
         text = text.replace('[вставь пункты 1-4 с номерами и названиями подситуаций]', TOC_TEXT);
       }
@@ -462,6 +501,18 @@
         }, 2000);
       } catch {
         if (guideStatus) guideStatus.textContent = 'Выделите текст и скопируйте вручную.';
+      }
+    });
+  }
+
+  if (resetGuideBtn && guidePromptEl) {
+    resetGuideBtn.addEventListener('click', () => {
+      renderHighlightedPrompt(guidePromptEl, initialGuideText);
+      if (guideStatus) {
+        guideStatus.textContent = 'Восстановлен исходный шаблон.';
+        window.setTimeout(() => {
+          if (guideStatus) guideStatus.textContent = '';
+        }, 2000);
       }
     });
   }
