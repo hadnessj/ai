@@ -4,8 +4,8 @@
 /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, cut all presentation slides and survey chrome so every pixel serves the 13-prompt handbook */
 /* Hallmark · dropped #problem, #goal, #comparison, #survey, #scenarios, comparison, feedback-text, goal, panel-check, panel-practice, panel-seminar, panel-topic, problem, scenarios, survey, survey-form, survey-status, tab-check, tab-practice, tab-seminar, tab-topic, usefulness, understanding, feedback · user asked for a finished dark product without presentation slides or survey questions */
 /* Hallmark · waive 42 · floating-pill nav and letter-close footer · Vantage dark instrument chrome matches the prompt catalog */
-@import url("./tokens.css?v=5");
-@import url("./base.css?v=5");
+@import url("./tokens.css?v=6");
+@import url("./base.css?v=6");
 
 body {
   font-weight: 300;
@@ -287,32 +287,65 @@ nav,
 }
 
 .rule-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
   padding-top: var(--space-lg);
   border-bottom: var(--rule-hair) solid var(--color-rule);
   padding-bottom: var(--space-lg);
 }
 
-.rule-head {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-  margin-bottom: var(--space-xs);
+.rule-body {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
-.rule-icons {
+.rule-side-icon {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-xs);
+  justify-content: center;
   color: var(--color-accent);
   flex-shrink: 0;
+}
+
+.rule-side-icon--ai {
+  gap: var(--space-sm);
 }
 
 .rule-icon {
   display: block;
 }
 
+.ai-logo {
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  background-color: var(--color-accent);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+.ai-logo--chatgpt {
+  -webkit-mask-image: url("./assets/chatgpt.png");
+  mask-image: url("./assets/chatgpt.png");
+}
+
+.ai-logo--claude {
+  -webkit-mask-image: url("./assets/claude.png");
+  mask-image: url("./assets/claude.png");
+}
+
+.ai-logo--gemini {
+  -webkit-mask-image: url("./assets/gemini.png");
+  mask-image: url("./assets/gemini.png");
+}
+
 .rule-title {
-  margin-bottom: 0;
+  margin-bottom: var(--space-xs);
 }
 
 /* Guide section */

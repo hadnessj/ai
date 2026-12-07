@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geologica:wght,CRSV,SHRP@200..500,0,0..100&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=5">
-  <script src="./app.js?v=5" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=6">
+  <script src="./app.js?v=6" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -82,62 +82,58 @@
         </div>
 
         <div class="rules-grid">
-          <article class="rule-row">
-            <div class="rule-head">
-              <span class="rule-icons" aria-hidden="true">
-                <svg class="rule-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                  <path d="M3 4.5H8.5C9.3 4.5 10 5.2 10 6V15.5C10 14.9 9.3 14.5 8.5 14.5H3V4.5Z" stroke="currentColor" stroke-width="1.4"/>
-                  <path d="M17 4.5H11.5C10.7 4.5 10 5.2 10 6V15.5C10 14.9 10.7 14.5 11.5 14.5H17V4.5Z" stroke="currentColor" stroke-width="1.4"/>
-                  <path d="M12.2 9.5L13.5 10.8L15.8 8.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </span>
+          <article class="rule-row rule-row--left">
+            <span class="rule-side-icon" aria-hidden="true">
+              <svg class="rule-icon" width="38" height="38" viewBox="0 0 24 24" fill="none">
+                <path d="M3.5 5H10C11.1 5 12 5.9 12 7V19C12 18.2 11.1 17.5 10 17.5H3.5V5Z" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M20.5 5H14C12.9 5 12 5.9 12 7V19C12 18.2 12.9 17.5 14 17.5H20.5V5Z" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M14.5 11.2L16.1 12.8L19 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <div class="rule-body">
               <h3 class="rule-title">Сверяйте ответы с источниками</h3>
+              <p>ИИ может ошибаться, даже если отвечает уверенно. Проверяйте по материалам преподавателя определения, даты, цитаты, ссылки и номера страниц.</p>
             </div>
-            <p>ИИ может ошибаться, даже если отвечает уверенно. Проверяйте по материалам преподавателя определения, даты, цитаты, ссылки и номера страниц.</p>
           </article>
-          <article class="rule-row">
-            <div class="rule-head">
-              <span class="rule-icons" aria-hidden="true">
-                <svg class="rule-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" title="ChatGPT">
-                  <path d="M12 2.5C13.7 2.5 15.1 3.4 15.8 4.8C17.3 4.5 18.9 5.2 19.7 6.5C20.5 7.8 20.3 9.5 19.4 10.7C20.5 11.8 20.8 13.5 20.1 15C19.4 16.4 17.9 17.2 16.4 17C15.9 18.5 14.5 19.5 12.9 19.5C11.4 19.5 10 18.7 9.3 17.4C7.8 17.7 6.2 17 5.4 15.7C4.6 14.4 4.8 12.7 5.7 11.5C4.6 10.4 4.3 8.7 5 7.2C5.7 5.8 7.2 5 8.7 5.2C9.2 3.6 10.5 2.5 12 2.5Z" stroke="currentColor" stroke-width="1.6"/>
-                  <circle cx="12" cy="11" r="2.3" stroke="currentColor" stroke-width="1.5"/>
-                </svg>
-                <svg class="rule-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" title="Claude">
-                  <path d="M12 3V21M3 12H21M5.6 5.6L18.4 18.4M18.4 5.6L5.6 18.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-                </svg>
-                <svg class="rule-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" title="Gemini">
-                  <path d="M12 2.5C12.7 7.6 16.4 11.3 21.5 12C16.4 12.7 12.7 16.4 12 21.5C11.3 16.4 7.6 12.7 2.5 12C7.6 11.3 11.3 7.6 12 2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-                </svg>
-              </span>
+
+          <article class="rule-row rule-row--right">
+            <div class="rule-body">
               <h3 class="rule-title">Используйте фронтирные модели</h3>
+              <p>Шаблоны проверены в ChatGPT и рассчитаны на продвинутые модели. В GigaChat или Алисе качество ответов может быть ниже; перед отправкой фото или учебника проверьте, читает ли модель файл.</p>
             </div>
-            <p>Шаблоны проверены в ChatGPT и рассчитаны на продвинутые модели. В GigaChat или Алисе качество ответов может быть ниже; перед отправкой фото или учебника проверьте, читает ли модель файл.</p>
+            <span class="rule-side-icon rule-side-icon--ai" aria-hidden="true">
+              <span class="ai-logo ai-logo--chatgpt"></span>
+              <span class="ai-logo ai-logo--claude"></span>
+              <span class="ai-logo ai-logo--gemini"></span>
+            </span>
           </article>
-          <article class="rule-row">
-            <div class="rule-head">
-              <span class="rule-icons" aria-hidden="true">
-                <svg class="rule-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                  <rect x="7" y="2.5" width="6" height="9" rx="3" stroke="currentColor" stroke-width="1.4"/>
-                  <path d="M4.5 9.5C4.5 12.5 7 14.5 10 14.5C13 14.5 15.5 12.5 15.5 9.5M10 14.5V17.5M7 17.5H13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-                </svg>
-              </span>
+
+          <article class="rule-row rule-row--left">
+            <span class="rule-side-icon" aria-hidden="true">
+              <svg class="rule-icon" width="38" height="38" viewBox="0 0 24 24" fill="none">
+                <rect x="8.5" y="3" width="7" height="11" rx="3.5" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M5.5 11.5C5.5 15.1 8.4 17.5 12 17.5C15.6 17.5 18.5 15.1 18.5 11.5M12 17.5V21M8.5 21H15.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <div class="rule-body">
               <h3 class="rule-title">Текст и голосовой диалог</h3>
+              <p>Промпты подходят для обычного чата и живого голоса (ChatGPT Live, Gemini Live, Grok Voice). Голосовой режим особенно полезен для семинаров, устных экзаменов и языков.</p>
             </div>
-            <p>Промпты подходят для обычного чата и живого голоса (ChatGPT Live, Gemini Live, Grok Voice). Голосовой режим особенно полезен для семинаров, устных экзаменов и языков.</p>
           </article>
-          <article class="rule-row">
-            <div class="rule-head">
-              <span class="rule-icons" aria-hidden="true">
-                <svg class="rule-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                  <path d="M3 6H17M3 10H17M3 14H17" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-                  <circle cx="7" cy="6" r="1.8" fill="currentColor"/>
-                  <circle cx="13" cy="10" r="1.8" fill="currentColor"/>
-                  <circle cx="8.5" cy="14" r="1.8" fill="currentColor"/>
-                </svg>
-              </span>
+
+          <article class="rule-row rule-row--right">
+            <div class="rule-body">
               <h3 class="rule-title">Настраивайте под свои задачи</h3>
+              <p>Все шаблоны можно редактировать и подстраивать под свой предмет, требования преподавателя и удобный формат работы.</p>
             </div>
-            <p>Все шаблоны можно редактировать и подстраивать под свой предмет, требования преподавателя и удобный формат работы.</p>
+            <span class="rule-side-icon" aria-hidden="true">
+              <svg class="rule-icon" width="38" height="38" viewBox="0 0 24 24" fill="none">
+                <path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                <circle cx="8.5" cy="7" r="2.2" fill="currentColor"/>
+                <circle cx="15.5" cy="12" r="2.2" fill="currentColor"/>
+                <circle cx="10.5" cy="17" r="2.2" fill="currentColor"/>
+              </svg>
+            </span>
           </article>
         </div>
       </div>
