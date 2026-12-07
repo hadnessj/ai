@@ -1,11 +1,4 @@
 (() => {
-  const TOC_TEXT = [
-    '1. Подготовка к семинару: 1.1 Составить план подготовки; 1.2 Разобрать список вопросов с фото; 1.3 Построить короткий устный ответ.',
-    '2. Разобраться в сложной теме: 2.1 Понять незнакомое понятие; 2.2 Прочитать схему или карту; 2.3 Найти объяснение в учебнике.',
-    '3. Проверить свой ответ: 3.1 Проверить ход мысли; 3.2 Проверить рукописный ответ; 3.3 Сверить тезисы с источником.',
-    '4. Потренироваться перед занятием: 4.1 Репетиция вопросов преподавателя; 4.2 Сделать карточки по конспекту; 4.3 Объяснить тему без чата и свериться.'
-  ].join(' ');
-
   const PROMPTS = [
     {
       id: '1.1',
@@ -220,7 +213,6 @@
   const catalogStatus = document.getElementById('catalog-status');
 
   const guidePromptEl = document.getElementById('guide-prompt-text');
-  const includeTocToggle = document.getElementById('include-toc-toggle');
   const copyGuideBtn = document.getElementById('copy-guide-btn');
   const resetGuideBtn = document.getElementById('reset-guide-btn');
   const guideStatus = document.getElementById('guide-status');
@@ -471,10 +463,7 @@
 
   if (copyGuideBtn && guidePromptEl) {
     copyGuideBtn.addEventListener('click', async () => {
-      let text = getLivePromptText(guidePromptEl);
-      if (includeTocToggle && includeTocToggle.checked) {
-        text = text.replace('[вставь пункты 1–4 с номерами и названиями подситуаций]', TOC_TEXT);
-      }
+      const text = getLivePromptText(guidePromptEl);
       try {
         await copyToClipboard(text);
         copyGuideBtn.textContent = 'Скопировано ✓';

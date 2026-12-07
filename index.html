@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&family=Onest:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=16">
-  <script src="./app.js?v=16" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=17">
+  <script src="./app.js?v=17" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -156,12 +156,7 @@
               <span class="panel-note">Можно редактировать прямо в поле</span>
             </div>
 
-            <div class="prompt-body" id="guide-prompt-text" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-label="Текст промпта-путеводителя">Выбери один промпт из памятки. Задача: [что хочу сделать]. Предмет и тема: [предмет, тема]. К занятию нужно: [результат]. Материалы: [тема, текст вопроса, фото задания, конспект, глава или учебник]. Черновик: [есть или нет]. Время: [минуты]. Оглавление: [вставь пункты 1–4 с номерами и названиями подситуаций]. Если данных для выбора не хватает, задай один уточняющий вопрос и дождись ответа. Иначе назови номер и точное название подситуации. Одним предложением объясни выбор, затем напиши, какие из моих материалов лучше приложить к этому промпту. Учебное задание пока не выполняй.</div>
-
-            <label class="toggle-check" for="include-toc-toggle">
-              <input type="checkbox" id="include-toc-toggle" checked>
-              <span>При копировании автоматически подставить полное оглавление 1–4</span>
-            </label>
+            <div class="prompt-body" id="guide-prompt-text" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-label="Текст промпта-путеводителя">Выбери один промпт из памятки (https://hadnessj.github.io/ai/prompts.md). Задача: [что хочу сделать]. Предмет и тема: [предмет, тема]. К занятию нужно: [результат]. Материалы: [тема, текст вопроса, фото задания, конспект, глава или учебник]. Черновик: [есть или нет]. Время: [минуты]. Если данных для выбора не хватает, задай один уточняющий вопрос и дождись ответа. Иначе назови номер и точное название подситуации. Одним предложением объясни выбор, затем перечисли поля и вложения. Учебное задание пока не выполняй.</div>
 
             <div class="panel-actions">
               <button type="button" class="btn btn--primary" id="copy-guide-btn">Скопировать путеводитель</button>
