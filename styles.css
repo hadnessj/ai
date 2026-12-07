@@ -1,23 +1,20 @@
-/* Hallmark · shape: Manifesto · genre: modern-minimal · theme: Vantage (by request) · redesign: full · job: try · draw: 64ea6c
- * hero: Counter · nav: floating-pill · footer: letter-close · imagery: none · signature: 3D point-cloud object with sweep plane in hero · vantage: object/steel
- * axes: dark/grotesk-sans/chromatic-lime · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, cut all presentation slides and survey chrome so every pixel serves the 13-prompt handbook */
-/* Hallmark · dropped #problem, #goal, #comparison, #survey, #scenarios, comparison, feedback-text, goal, panel-check, panel-practice, panel-seminar, panel-topic, problem, scenarios, survey, survey-form, survey-status, tab-check, tab-practice, tab-seminar, tab-topic, usefulness, understanding, feedback · user asked for a finished dark product without presentation slides or survey questions */
-/* Hallmark · waive 42 · floating-pill nav and letter-close footer · Vantage dark instrument chrome matches the prompt catalog */
-@import url("./tokens.css?v=9");
-@import url("./base.css?v=9");
+/* Hallmark · shape: Narrative Workflow · genre: editorial · theme: Almanac (by request) · redesign: full · job: try · draw: 46d80e
+ * hero: Banner · nav: edge-aligned · footer: index-columns · imagery: none · signature: printed almanac sheet index in hero
+ * axes: mid/grotesk-sans/chromatic-magenta · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, swapped dark Vantage 3D cloud for an Almanac printed sheet index on cool slate stock */
+/* Hallmark · dropped #vantage-cloud, vantage-cloud · replaced Vantage dark canvas with Almanac printed sheet index */
+/* Hallmark · waive 42 · edge-aligned nav and index-columns footer · Almanac reference book chrome */
+@import url("./tokens.css?v=10");
+@import url("./base.css?v=10");
 
 body {
-  font-weight: 300;
-  font-variation-settings: "SHRP" 0;
-  font-size: var(--text-md);
-  line-height: 1.6;
   color: var(--color-ink-2);
+  font-size: var(--text-md);
+  line-height: 1.55;
 }
 
 h1, h2, h3 {
   font-weight: var(--display-weight);
-  font-variation-settings: "SHRP" 100;
   color: var(--color-ink);
 }
 
@@ -29,11 +26,18 @@ nav,
 .field-caption,
 .detail-materials,
 .subprompt-tags,
-.cloud-caption,
-.footer-actions {
-  font-weight: 400;
-  font-variation-settings: "SHRP" 0;
+.sheet-title,
+.sheet-foot,
+.footer-brand,
+.footer-heading {
+  font-family: var(--font-body);
+  font-weight: 500;
   letter-spacing: 0;
+}
+
+.num {
+  font-family: var(--font-outlier);
+  font-variant-numeric: tabular-nums;
 }
 
 .skip-link {
@@ -53,47 +57,30 @@ nav,
   transform: translateY(0);
 }
 
-/* Corner ticks frame from Vantage */
-.ticks {
-  position: relative;
-}
-
-.ticks::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  border: var(--rule-hair) solid var(--color-rule-2);
-  -webkit-mask: conic-gradient(at var(--tick) var(--tick), transparent 75%, var(--color-ink) 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick));
-  mask: conic-gradient(at var(--tick) var(--tick), transparent 75%, var(--color-ink) 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick));
-}
-
-/* Header: Floating pill */
+/* Header: edge-aligned Almanac bar */
 .site-header {
   position: sticky;
-  top: var(--space-md);
+  top: 0;
   z-index: var(--z-sticky-nav);
-  padding-inline: var(--space-md);
+  background: var(--color-paper);
+  border-bottom: var(--rule-hair) solid var(--color-rule-2);
 }
 
-.header-pill {
+.header-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-md);
-  min-height: 64px;
-  padding: var(--space-xs) var(--space-sm) var(--space-xs) var(--space-lg);
-  background: color-mix(in oklab, var(--color-paper-2) 88%, transparent);
-  backdrop-filter: blur(12px);
-  border: var(--rule-hair) solid var(--color-rule);
-  border-radius: var(--radius-pill);
+  min-height: var(--space-2xl);
 }
 
 .wordmark {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-md);
   color: var(--color-ink);
   text-decoration: none;
   white-space: nowrap;
-  font-size: var(--text-md);
 }
 
 .site-nav {
@@ -104,27 +91,32 @@ nav,
 
 .site-nav a {
   font-size: var(--text-sm);
-  color: var(--color-ink-2);
-  text-decoration: none;
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.15em;
   white-space: nowrap;
-  transition: color var(--dur-short) var(--ease-out);
+  transition: text-decoration-color var(--dur-short) var(--ease-out);
 }
 
 .site-nav a:hover {
-  color: var(--color-accent);
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 2px;
 }
 
-/* Buttons: single filled primary pill, hairline secondary */
+/* Buttons: single filled magenta primary recipe, ink hairline secondary */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 48px;
   padding: 0 var(--space-lg);
-  border: var(--rule-hair) solid transparent;
+  border: var(--rule-hair) solid var(--color-ink);
   border-radius: var(--radius-pill);
-  background: var(--color-accent);
-  color: var(--color-accent-ink);
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 500;
   font-size: var(--text-sm);
   text-decoration: none;
   white-space: nowrap;
@@ -133,7 +125,7 @@ nav,
 }
 
 .btn:hover {
-  background: var(--color-accent-hi);
+  background: var(--color-paper-2);
 }
 
 .btn:active {
@@ -145,15 +137,15 @@ nav,
   cursor: not-allowed;
 }
 
-.btn--line {
-  background: transparent;
-  color: var(--color-ink);
-  border-color: var(--color-rule-2);
+.btn--primary {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-ink);
 }
 
-.btn--line:hover {
-  background: var(--color-paper-3);
-  border-color: var(--color-ink-2);
+.btn--primary:hover {
+  background: var(--color-accent-2);
+  border-color: var(--color-accent-2);
 }
 
 .nav-cta {
@@ -161,10 +153,10 @@ nav,
   padding: 0 var(--space-md);
 }
 
-/* Hero */
+/* Hero: Banner with Almanac printed sheet */
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   gap: var(--space-xl);
   align-items: center;
   padding-top: var(--space-2xl);
@@ -173,7 +165,8 @@ nav,
 
 .hero-copy h1 {
   font-size: var(--text-display-s);
-  line-height: 1;
+  letter-spacing: -0.035em;
+  line-height: 0.96;
   max-width: 14ch;
 }
 
@@ -190,53 +183,84 @@ nav,
   margin-top: var(--space-lg);
 }
 
-.hero-visual {
-  min-width: 0;
+.sheet {
+  background: var(--color-sheet);
+  color: var(--color-ink);
+  border-top: var(--rule-bar) solid var(--color-ink);
 }
 
-.cloud-frame {
-  padding: var(--space-md);
-  background: var(--color-paper);
+.hero-sheet {
+  padding: var(--space-lg);
 }
 
-#vantage-cloud {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  display: block;
-}
-
-.cloud-caption {
+.sheet-head {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  margin-top: var(--space-sm);
-  padding-top: var(--space-sm);
-  border-top: var(--rule-hair) solid var(--color-rule);
-  font-size: var(--text-xs);
+  padding-bottom: var(--space-sm);
+  border-bottom: var(--rule-bar) solid var(--color-rule-2);
+}
+
+.sheet-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-md);
+  color: var(--color-ink);
+}
+
+.sheet-total {
+  font-size: var(--text-sm);
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.sheet-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sheet-row {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) 2rem;
+  align-items: baseline;
+  gap: var(--space-sm);
+  padding-block: var(--space-md);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  text-decoration: none;
+  color: var(--color-ink);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+
+.sheet-row:hover {
+  background: var(--color-paper);
+}
+
+.sheet-code {
+  font-size: var(--text-sm);
   color: var(--color-muted);
 }
 
-.cloud-caption .num {
-  color: var(--color-ink);
+.sheet-name {
+  font-family: var(--font-body);
   font-size: var(--text-md);
 }
 
-.cloud-caption .u {
-  color: var(--color-muted);
+.sheet-count {
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+  text-align: right;
+}
+
+.sheet-foot {
+  margin-top: var(--space-md);
   font-size: var(--text-xs);
+  color: var(--color-muted);
 }
 
 /* Sections */
 .section-inner {
   padding-block: var(--section-gap-s);
-}
-
-.band-quiet {
-  background: var(--color-paper-2);
-  color: var(--color-ink-2);
-  border-top: var(--rule-hair) solid var(--color-rule);
-  border-bottom: var(--rule-hair) solid var(--color-rule);
 }
 
 .section-head {
@@ -255,12 +279,12 @@ nav,
   max-width: 44ch;
 }
 
-/* Before you begin */
+/* Before you begin: outer icons on desktop, all-left on mobile */
 .rules-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-xl);
-  border-top: var(--rule-hair) solid var(--color-rule-2);
+  border-top: var(--rule-bar) solid var(--color-rule-2);
 }
 
 .rule-row {
@@ -281,7 +305,7 @@ nav,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-accent);
+  color: var(--color-ink);
   flex-shrink: 0;
 }
 
@@ -297,7 +321,7 @@ nav,
   display: inline-block;
   width: 30px;
   height: 30px;
-  background-color: var(--color-accent);
+  background-color: var(--color-ink);
   -webkit-mask-size: contain;
   mask-size: contain;
   -webkit-mask-repeat: no-repeat;
@@ -325,7 +349,38 @@ nav,
   margin-bottom: var(--space-xs);
 }
 
-/* Guide section */
+/* Guide section on Almanac ink band */
+.band--ink {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.band--ink h2,
+.band--ink h3,
+.band--ink .prompt-body {
+  color: var(--color-sheet);
+}
+
+.band--ink .section-sub,
+.band--ink .panel-note {
+  color: var(--color-paper);
+}
+
+.band--ink .prompt-placeholder {
+  color: var(--color-accent-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 0.18em;
+}
+
+.band--ink .toggle-check {
+  color: var(--color-paper);
+}
+
+.band--ink .status-line {
+  color: var(--color-sheet);
+}
+
 .guide-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
@@ -335,9 +390,8 @@ nav,
 
 .prompt-panel,
 .example-panel {
-  padding: var(--space-xl);
-  background: var(--color-paper-2);
-  color: var(--color-ink-2);
+  padding-top: var(--space-lg);
+  border-top: var(--rule-bar) solid var(--color-rule-2);
 }
 
 .panel-header {
@@ -347,7 +401,7 @@ nav,
   align-items: baseline;
   gap: var(--space-sm);
   padding-bottom: var(--space-md);
-  border-bottom: var(--rule-hair) solid var(--color-rule);
+  border-bottom: var(--rule-hair) solid var(--color-rule-2);
   margin-bottom: var(--space-md);
 }
 
@@ -374,7 +428,6 @@ nav,
   margin-top: var(--space-md);
   min-height: 44px;
   font-size: var(--text-sm);
-  color: var(--color-ink-2);
   cursor: pointer;
 }
 
@@ -403,11 +456,11 @@ nav,
 }
 
 .example-body {
-  color: var(--color-ink-2);
   font-size: var(--text-sm);
   line-height: 1.6;
 }
 
+/* Messenger bubble */
 .chat-reply {
   margin-top: var(--space-sm);
   display: flex;
@@ -418,14 +471,20 @@ nav,
 .chat-bubble {
   max-width: 56ch;
   padding: var(--space-md) var(--space-lg);
-  background: var(--color-paper-3);
+  background: var(--color-paper);
   color: var(--color-ink);
-  border: var(--rule-hair) solid var(--color-rule-2);
+  border: var(--rule-hair) solid var(--color-rule);
   border-radius: 14px;
   border-top-left-radius: 2px;
   display: flex;
   flex-direction: column;
   gap: var(--space-xs);
+}
+
+.chat-bubble--dark {
+  background: var(--color-rule-2);
+  color: var(--color-sheet);
+  border-color: var(--color-muted);
 }
 
 .chat-bubble p {
@@ -442,11 +501,14 @@ nav,
 }
 
 .chat-bubble strong {
-  color: var(--color-ink);
-  font-weight: 400;
+  font-weight: 500;
 }
 
-/* Prompt Catalog */
+/* Catalog on Almanac printed sheet */
+.catalog-sheet {
+  padding: var(--space-xl);
+}
+
 .catalog-toolbar {
   display: flex;
   flex-direction: column;
@@ -468,8 +530,10 @@ nav,
   padding: var(--space-xs) var(--space-md);
   border: var(--rule-hair) solid var(--color-rule);
   border-radius: var(--radius-card);
-  background: var(--color-paper-2);
+  background: var(--color-paper);
   color: var(--color-ink-2);
+  font-family: var(--font-display);
+  font-weight: 500;
   font-size: var(--text-sm);
   text-align: left;
   white-space: nowrap;
@@ -478,13 +542,14 @@ nav,
 }
 
 .chapter-tab:hover {
-  background: var(--color-paper-3);
+  background: var(--color-paper-2);
   color: var(--color-ink);
 }
 
 .chapter-tab[aria-selected="true"] {
-  background: var(--color-paper-3);
-  border-color: var(--color-accent);
+  background: var(--color-sheet);
+  border-color: var(--color-ink);
+  border-bottom: var(--rule-bar) solid var(--color-accent);
   color: var(--color-ink);
 }
 
@@ -517,9 +582,9 @@ nav,
   width: 100%;
   min-height: 48px;
   padding: var(--space-xs) var(--space-md);
-  border: var(--rule-hair) solid var(--color-rule-2);
+  border: var(--rule-hair) solid var(--color-muted);
   border-radius: var(--radius-card);
-  background: var(--color-paper-2);
+  background: var(--color-sheet);
   color: var(--color-ink);
   font-size: var(--text-md);
 }
@@ -544,12 +609,12 @@ nav,
 }
 
 .filter-btn:hover {
-  background: var(--color-paper-3);
+  background: var(--color-paper);
   color: var(--color-ink);
 }
 
 .filter-btn.is-active {
-  background: var(--color-paper-3);
+  background: var(--color-paper);
   border-color: var(--color-accent);
   color: var(--color-ink);
 }
@@ -564,7 +629,7 @@ nav,
 .subprompt-list {
   display: flex;
   flex-direction: column;
-  border-top: var(--rule-hair) solid var(--color-rule);
+  border-top: var(--rule-bar) solid var(--color-rule-2);
 }
 
 .subprompt-btn {
@@ -587,12 +652,12 @@ nav,
 }
 
 .subprompt-btn:hover {
-  background: var(--color-paper-2);
+  background: var(--color-paper);
   color: var(--color-ink);
 }
 
 .subprompt-btn.is-active {
-  background: var(--color-paper-2);
+  background: var(--color-paper);
   border-left-color: var(--color-accent);
   color: var(--color-ink);
 }
@@ -617,8 +682,8 @@ nav,
 }
 
 .prompt-detail {
-  padding: var(--space-xl);
-  background: var(--color-paper-2);
+  padding-top: var(--space-lg);
+  border-top: var(--rule-bar) solid var(--color-rule-2);
 }
 
 .detail-top {
@@ -655,7 +720,14 @@ nav,
   border-top: var(--rule-hair) solid var(--color-rule);
 }
 
-/* Workflow section */
+/* Workflow well */
+.well {
+  background: var(--color-paper-2);
+  color: var(--color-ink-2);
+  border-top: var(--rule-bar) solid var(--color-rule-2);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
 .workflow-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -663,9 +735,8 @@ nav,
 }
 
 .workflow-card {
-  padding: var(--space-xl);
-  background: var(--color-paper);
-  color: var(--color-ink-2);
+  padding-top: var(--space-lg);
+  border-top: var(--rule-bar) solid var(--color-ink);
 }
 
 .workflow-card h3 {
@@ -682,45 +753,62 @@ nav,
 
 .workflow-list strong {
   color: var(--color-ink);
-  font-weight: 400;
+  font-weight: 500;
 }
 
-/* Footer: Letter close */
+/* Footer: Index columns */
 .site-footer {
   padding-block: var(--space-2xl);
 }
 
-.footer-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--space-lg);
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 0.8fr);
+  gap: var(--space-xl);
   padding-top: var(--space-xl);
-  border-top: var(--rule-hair) solid var(--color-rule-2);
+  border-top: var(--rule-bar) solid var(--color-rule-2);
+}
+
+.footer-brand {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-ink);
+  margin-bottom: var(--space-xs);
 }
 
 .footer-note {
   font-size: var(--text-sm);
   color: var(--color-muted);
+  max-width: 38ch;
 }
 
-.footer-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-lg);
-}
-
-.footer-actions a {
+.footer-heading {
   font-size: var(--text-sm);
-  color: var(--color-ink-2);
-  text-decoration: none;
+  color: var(--color-ink);
+  margin-bottom: var(--space-sm);
+}
+
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.footer-links a {
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 0.15em;
   white-space: nowrap;
 }
 
-.footer-actions a:hover {
-  color: var(--color-accent);
+.footer-links a:hover {
+  text-decoration-thickness: 2px;
 }
 
 .footer-print {
@@ -733,15 +821,12 @@ nav,
     display: none;
   }
 
-  .hero-visual {
-    display: none;
-  }
-
   .hero,
   .rules-grid,
   .guide-grid,
   .catalog-workbench,
-  .workflow-grid {
+  .workflow-grid,
+  .footer-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -765,22 +850,6 @@ nav,
 }
 
 @media (max-width: 40rem) {
-  .site-header {
-    top: var(--space-xs);
-    padding-inline: var(--space-xs);
-  }
-
-  .header-pill {
-    min-height: 52px;
-    padding: var(--space-2xs) var(--space-xs) var(--space-2xs) var(--space-md);
-  }
-
-  .nav-cta {
-    min-height: 44px;
-    padding: 0 var(--space-md);
-    font-size: var(--text-xs);
-  }
-
   .hero {
     padding-top: var(--space-xl);
     padding-bottom: var(--space-xl);
@@ -794,6 +863,10 @@ nav,
   .panel-actions .btn,
   .footer-print {
     width: 100%;
+  }
+
+  .catalog-sheet {
+    padding: var(--space-lg);
   }
 
   .chapter-tabs {
@@ -818,44 +891,31 @@ nav,
     grid-column: 2;
   }
 
-  .prompt-panel,
-  .example-panel,
-  .prompt-detail,
-  .workflow-card {
-    padding: var(--space-lg);
-  }
-
   .chat-bubble {
     padding: var(--space-sm) var(--space-md);
     max-width: 100%;
-  }
-
-  .footer-actions {
-    width: 100%;
-    gap: var(--space-md);
   }
 }
 
 /* Print / PDF export */
 @media print {
   .site-header,
-  .hero-visual,
+  .hero-sheet,
   .hero-actions,
   .catalog-toolbar,
   .subprompt-list,
   .panel-actions,
   .toggle-check,
-  .footer-actions {
+  .site-footer {
     display: none !important;
   }
 
   body,
-  .band-quiet,
-  .prompt-panel,
-  .example-panel,
-  .prompt-detail,
-  .workflow-card {
-    background: var(--color-paper);
+  .band--ink,
+  .well,
+  .sheet,
+  .chat-bubble {
+    background: var(--color-sheet);
     color: var(--color-ink);
   }
 }

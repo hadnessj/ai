@@ -472,109 +472,16 @@
     });
   });
 
+  document.querySelectorAll('[data-chapter-jump]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const ch = link.dataset.chapterJump;
+      if (!ch) return;
+      activeFilter = 'all';
+      activeChapter = ch;
+      filterBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.filter === 'all'));
+      renderCatalog();
+    });
+  });
+
   renderCatalog();
-
-  /* Vantage 3D point-cloud object with subtle sweep plane */
-  const canvas = document.getElementById('vantage-cloud');
-  if (canvas && canvas.getContext) {
-    const ctx = canvas.getContext('2d');
-    const rootStyle = getComputedStyle(document.documentElement);
-    const colLo = rootStyle.getPropertyValue('--point-lo').trim() || 'oklch(42% 0.04 245)';
-    const colMid = rootStyle.getPropertyValue('--point-mid').trim() || 'oklch(70% 0.04 232)';
-    const colHi = rootStyle.getPropertyValue('--point-hi').trim() || 'oklch(96% 0.02 215)';
-    const colLime = rootStyle.getPropertyValue('--color-accent').trim() || 'oklch(89% 0.19 126)';
-    const colBg = rootStyle.getPropertyValue('--color-paper').trim() || 'oklch(13.5% 0.012 235)';
-
-    const points = [];
-    const cols = 42;
-    const rows = 32;
-    for (let ix = 0; ix < cols; ix++) {
-      for (let iz = 0; iz < rows; iz++) {
-        const u = (ix / (cols - 1)) * 2 - 1;
-        const v = (iz / (rows - 1)) * 2 - 1;
-        const spine = Math.exp(-Math.abs(u) * 5) * -0.22;
-        const arch = Math.sin(Math.abs(u) * Math.PI * 0.85) * 0.28;
-        const wave = Math.cos(v * 2.2) * 0.06;
-        const y = spine + arch + wave;
-        const isLime = (ix === 29 && iz >= 11 && iz <= 16) || (ix === 30 && iz >= 12 && iz <= 15);
-        points.push({ x: u * 1.18, y, z: v * 0.92, lime: isLime });
-      }
-    }
-
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let angle = 0.55;
-    let sweep = -0.2;
-    let visible = true;
-    let rafId = null;
-
-    const drawFrame = () => {
-      const w = canvas.width;
-      const h = canvas.height;
-      ctx.fillStyle = colBg;
-      ctx.fillRect(0, 0, w, h);
-
-      const cosA = Math.cos(angle);
-      const sinA = Math.sin(angle);
-      const tilt = 0.52;
-      const cosT = Math.cos(tilt);
-      const sinT = Math.sin(tilt);
-
-      const projected = [];
-      for (let i = 0; i < points.length; i++) {
-        const p = points[i];
-        const rx = p.x * cosA - p.z * sinA;
-        const rz = p.x * sinA + p.z * cosA;
-        const ry = p.y * cosT - rz * sinT;
-        const depth = p.y * sinT + rz * cosT + 3.2;
-        const scale = 280 / depth;
-        const sx = w * 0.5 + rx * scale;
-        const sy = h * 0.52 - ry * scale;
-        const sweepDist = Math.abs(p.x - sweep);
-        projected.push({ sx, sy, depth, y: p.y, lime: p.lime, hit: sweepDist < 0.09 });
-      }
-
-      projected.sort((a, b) => b.depth - a.depth);
-
-      for (let i = 0; i < projected.length; i++) {
-        const pt = projected[i];
-        const size = pt.hit ? 2.1 : 1.45;
-        if (pt.lime) {
-          ctx.fillStyle = colLime;
-        } else if (pt.hit) {
-          ctx.fillStyle = colHi;
-        } else if (pt.y > 0.1) {
-          ctx.fillStyle = colMid;
-        } else {
-          ctx.fillStyle = colLo;
-        }
-        ctx.fillRect(pt.sx, pt.sy, size, size);
-      }
-    };
-
-    const tick = (now) => {
-      if (!visible) {
-        rafId = null;
-        return;
-      }
-      angle = 0.55 + (now / 70000) * Math.PI * 2;
-      sweep = -1.25 + ((now % 7000) / 7000) * 2.5;
-      drawFrame();
-      rafId = window.requestAnimationFrame(tick);
-    };
-
-    if (reducedMotion) {
-      drawFrame();
-    } else if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver((entries) => {
-        visible = entries[0] ? entries[0].isIntersecting : true;
-        if (visible && rafId === null) {
-          rafId = window.requestAnimationFrame(tick);
-        }
-      });
-      observer.observe(canvas);
-      rafId = window.requestAnimationFrame(tick);
-    } else {
-      rafId = window.requestAnimationFrame(tick);
-    }
-  }
 })();
