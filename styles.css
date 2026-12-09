@@ -4,8 +4,8 @@
 /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, swapped dark Vantage 3D cloud for an Almanac printed sheet index on cool slate stock */
 /* Hallmark · dropped #vantage-cloud, vantage-cloud, #topic-input, topic-input · replaced Vantage dark canvas with Almanac printed sheet index and removed quick-fill inputs */
 /* Hallmark · waive 42 · edge-aligned nav and index-columns footer · Almanac reference book chrome */
-@import url("./tokens.css?v=17");
-@import url("./base.css?v=17");
+@import url("./tokens.css?v=18");
+@import url("./base.css?v=18");
 
 ::selection {
   background: var(--color-accent);
@@ -382,11 +382,37 @@ nav,
   color: var(--color-paper);
 }
 
-.band--ink .prompt-placeholder {
+.band--ink .prompt-placeholder,
+.band--ink .prompt-slot {
   background: var(--color-paper);
   color: var(--color-ink);
-  padding: 0 var(--space-2xs);
-  text-decoration: none;
+  border-bottom-color: color-mix(in oklab, var(--color-ink) 40%, transparent);
+}
+
+.band--ink .prompt-slot:hover {
+  background: var(--color-sheet);
+}
+
+.band--ink .prompt-slot:focus {
+  background: var(--color-sheet);
+  color: var(--color-ink);
+  outline-color: var(--color-sheet);
+}
+
+.band--ink .prompt-slot.is-filled {
+  background: color-mix(in oklab, var(--color-sheet) 18%, transparent);
+  color: var(--color-sheet);
+  border-bottom-color: var(--color-paper);
+}
+
+.band--ink .prompt-slot.is-filled:focus {
+  background: color-mix(in oklab, var(--color-sheet) 24%, transparent);
+}
+
+.band--ink .prompt-slot ::selection,
+.band--ink .prompt-slot::selection {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
 }
 
 .band--ink .btn:not(.btn--primary) {
@@ -399,7 +425,8 @@ nav,
   border-color: var(--color-sheet);
 }
 
-.band--ink .prompt-body[contenteditable="true"] {
+.band--ink .prompt-body[contenteditable="true"],
+.band--ink .prompt-body--slots {
   background: color-mix(in oklab, var(--color-paper) 8%, var(--color-ink));
   border-color: var(--color-muted);
   color: var(--color-sheet);
@@ -454,18 +481,54 @@ nav,
   line-height: 1.6;
 }
 
-.prompt-body[contenteditable="true"] {
+.prompt-body[contenteditable="true"],
+.prompt-body--slots {
   padding: var(--space-md);
   border: var(--rule-hair) solid var(--color-rule-2);
   background: var(--color-paper);
   white-space: pre-wrap;
+}
+
+.prompt-body[contenteditable="true"] {
   cursor: text;
 }
 
-.prompt-placeholder {
+.prompt-placeholder,
+.prompt-slot {
+  display: inline;
   background: color-mix(in oklab, var(--color-accent) 14%, transparent);
   color: var(--color-accent-2);
-  padding: 0 var(--space-3xs);
+  padding: 1px 5px;
+  border-radius: var(--radius-pill);
+  border-bottom: 1.5px dashed color-mix(in oklab, var(--color-accent) 55%, transparent);
+  cursor: text;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+
+.prompt-slot:hover {
+  background: color-mix(in oklab, var(--color-accent) 22%, transparent);
+  border-bottom-style: solid;
+}
+
+.prompt-slot:focus {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+  border-bottom-style: solid;
+  background: color-mix(in oklab, var(--color-accent) 18%, transparent);
+}
+
+.prompt-slot.is-filled {
+  background: color-mix(in oklab, var(--color-ink) 7%, transparent);
+  color: var(--color-ink);
+  border-bottom: 1.5px solid color-mix(in oklab, var(--color-accent) 45%, transparent);
+}
+
+.prompt-slot.is-empty {
+  display: inline-block;
+  min-width: 3ch;
+  vertical-align: baseline;
 }
 
 .toggle-check {
@@ -945,8 +1008,13 @@ nav,
   .band--ink,
   .well,
   .sheet,
-  .chat-bubble {
+  .chat-bubble,
+  .prompt-slot {
     background: var(--color-sheet);
     color: var(--color-ink);
+  }
+
+  .prompt-slot {
+    border-bottom: 1px solid var(--color-rule-2);
   }
 }

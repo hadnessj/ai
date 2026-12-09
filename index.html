@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&family=Onest:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=17">
-  <script src="./app.js?v=17" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=18">
+  <script src="./app.js?v=18" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -146,17 +146,17 @@
       <div class="container section-inner">
         <div class="section-head">
           <h2>С чего начать: промпт-путеводитель</h2>
-          <p class="section-sub">Скопируйте путеводитель в чат и подставьте свои данные вместо текста в квадратных скобках, если не знаете, какой шаблон выбрать.</p>
+          <p class="section-sub">Заполните выделенные поля и скопируйте путеводитель в чат, если не знаете, какой шаблон выбрать.</p>
         </div>
 
         <div class="guide-grid">
           <div class="prompt-panel">
             <div class="panel-header">
               <h3>Промпт-путеводитель</h3>
-              <span class="panel-note">Можно редактировать прямо в поле</span>
+              <span class="panel-note">Нажмите на выделенное поле, чтобы заполнить</span>
             </div>
 
-            <div class="prompt-body" id="guide-prompt-text" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-label="Текст промпта-путеводителя">Выбери один промпт из памятки (https://hadnessj.github.io/ai/prompts.md). Задача: [что хочу сделать]. Предмет и тема: [предмет, тема]. К занятию нужно: [результат]. Материалы: [тема, текст вопроса, фото задания, конспект, глава или учебник]. Черновик: [есть или нет]. Время: [минуты]. Если данных для выбора не хватает, задай один уточняющий вопрос и дождись ответа. Иначе назови номер и точное название подситуации. Одним предложением объясни выбор, затем перечисли поля и вложения. Учебное задание пока не выполняй.</div>
+            <div class="prompt-body prompt-body--slots" id="guide-prompt-text" aria-label="Текст промпта-путеводителя">Выбери один промпт из памятки (https://hadnessj.github.io/ai/prompts.md). Задача: [что хочу сделать]. Предмет и тема: [предмет, тема]. К занятию нужно: [результат]. Материалы: [тема, текст вопроса, фото задания, конспект, глава или учебник]. Черновик: [есть или нет]. Время: [минуты]. Если данных для выбора не хватает, задай один уточняющий вопрос и дождись ответа. Иначе назови номер и точное название подситуации. Одним предложением объясни выбор, затем перечисли поля и вложения. Учебное задание пока не выполняй.</div>
 
             <div class="panel-actions">
               <button type="button" class="btn btn--primary" id="copy-guide-btn">Скопировать путеводитель</button>
@@ -245,8 +245,8 @@
             </div>
 
             <div class="detail-prompt-wrap">
-              <p class="field-caption">Промпт (можно редактировать прямо здесь)</p>
-              <div class="prompt-body" id="detail-prompt-text" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-label="Текст выбранного промпта">Готовлюсь к семинару по [дисциплина]. Время: [время в минутах]. Тема: [тема]. Вопросы преподавателя: [список или «пока нет»]. Обязательное чтение: [список или «не задано»]. Дай план из 3–4 шагов. Для каждого укажи время и что записать на бумаге или в конспекте. Уложись в общий лимит. Сохрани порядок и номера вопросов. Если время позволяет, оставь не менее 5 минут на устный ответ без чата. Если вопросов нет, пометь план как предварительный.</div>
+              <p class="field-caption">Промпт (нажмите на выделенное поле, чтобы заполнить)</p>
+              <div class="prompt-body prompt-body--slots" id="detail-prompt-text" aria-label="Текст выбранного промпта">Готовлюсь к семинару по [дисциплина]. Время: [время в минутах]. Тема: [тема]. Вопросы преподавателя: [список или «пока нет»]. Обязательное чтение: [список или «не задано»]. Дай план из 3–4 шагов. Для каждого укажи время и что записать на бумаге или в конспекте. Уложись в общий лимит. Сохрани порядок и номера вопросов. Если время позволяет, оставь не менее 5 минут на устный ответ без чата. Если вопросов нет, пометь план как предварительный.</div>
             </div>
 
             <div class="panel-actions">

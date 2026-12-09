@@ -220,10 +220,36 @@
 
   const editedPrompts = new Map();
   const initialGuideText = guidePromptEl ? guidePromptEl.textContent.trim() : '';
+  const LITERAL_BRACKETS = new Set(['[неразборчиво]']);
+
+  const normalizeSingleLine = (value) => {
+    return (value || '')
+      .replace(/\u00A0/g, ' ')
+      .replace(/\r?\n+/g, ' ')
+      .replace(/\s+/g, ' ');
+  };
 
   const getLivePromptText = (el) => {
     if (!el) return '';
-    return (el.innerText || el.textContent || '').replace(/\r\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+    if (!el.querySelector('.prompt-slot')) {
+      return (el.innerText || el.textContent || '').replace(/\r\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+    }
+    let out = '';
+    el.childNodes.forEach((node) => {
+      if (node.nodeType === Node.TEXT_NODE) {
+        out += node.nodeValue || '';
+      } else if (node.nodeType === Node.ELEMENT_NODE && node.classList.contains('prompt-slot')) {
+        const clean = normalizeSingleLine(node.textContent).trim();
+        if (node.dataset.untouched === 'true' || !clean) {
+          out += `[${node.dataset.placeholder || ''}]`;
+        } else {
+          out += clean;
+        }
+      } else {
+        out += node.textContent || '';
+      }
+    });
+    return out.replace(/\r\n/g, '\n').replace(/[ \t]{2,}/g, ' ').trim();
   };
 
   const getPromptKey = (item) => {
@@ -246,19 +272,190 @@
     document.body.removeChild(helper);
   };
 
-  const renderHighlightedPrompt = (container, text) => {
+  const setSlotState = (slot, { untouched, empty }) => {
+    slot.dataset.untouched = untouched ? 'true' : 'false';
+    slot.classList.toggle('is-untouched', untouched);
+    slot.classList.toggle('is-filled', !untouched && !empty);
+    slot.classList.toggle('is-empty', !untouched && empty);
+  };
+
+  const selectSlotContents = (slot) => {
+    const selection = window.getSelection();
+    if (!selection) return;
+    const range = document.createRange();
+    range.selectNodeContents(slot);
+    selection.removeAllRanges();
+    selection.addRange(range);
+  };
+
+  const placeCaretAtEnd = (slot) => {
+    const selection = window.getSelection();
+    if (!selection) return;
+    const range = document.createRange();
+    range.selectNodeContents(slot);
+    range.collapse(false);
+    selection.removeAllRanges();
+    selection.addRange(range);
+  };
+
+  const insertPlainTextAtSelection = (slot, text) => {
+    const selection = window.getSelection();
+    if (!selection || selection.rangeCount === 0 || !slot.contains(selection.anchorNode)) {
+      slot.textContent = text;
+      placeCaretAtEnd(slot);
+      return;
+    }
+    const range = selection.getRangeAt(0);
+    range.deleteContents();
+    const textNode = document.createTextNode(text);
+    range.insertNode(textNode);
+    range.setStartAfter(textNode);
+    range.collapse(true);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    slot.normalize();
+  };
+
+  const collectSlotStates = (container) => {
+    return Array.from(container.querySelectorAll('.prompt-slot')).map((slot) => ({
+      value: normalizeSingleLine(slot.textContent).trim(),
+      untouched: slot.dataset.untouched === 'true'
+    }));
+  };
+
+  const renderHighlightedPrompt = (container, text, savedSlots) => {
     if (!container) return;
     container.textContent = '';
     const parts = text.split(/(\[[^\]]+\])/g);
+    let slotIndex = 0;
+
     parts.forEach((part) => {
-      if (part.startsWith('[') && part.endsWith(']')) {
+      if (part.startsWith('[') && part.endsWith(']') && !LITERAL_BRACKETS.has(part)) {
+        const placeholder = part.slice(1, -1);
         const span = document.createElement('span');
-        span.className = 'prompt-placeholder';
-        span.textContent = part;
+        span.className = 'prompt-slot';
+        span.contentEditable = 'true';
+        span.spellcheck = false;
+        span.setAttribute('role', 'textbox');
+        span.setAttribute('aria-multiline', 'false');
+        span.setAttribute('aria-label', `Поле: ${placeholder}`);
+        span.dataset.placeholder = placeholder;
+        span.dataset.slotIndex = String(slotIndex);
+
+        const saved = Array.isArray(savedSlots) ? savedSlots[slotIndex] : null;
+        if (saved && !saved.untouched && saved.value) {
+          span.textContent = saved.value;
+          setSlotState(span, { untouched: false, empty: false });
+        } else {
+          span.textContent = placeholder;
+          setSlotState(span, { untouched: true, empty: false });
+        }
+
+        slotIndex += 1;
         container.appendChild(span);
       } else if (part) {
         container.appendChild(document.createTextNode(part));
       }
+    });
+  };
+
+  const bindPromptSlotEvents = (container, onChange) => {
+    if (!container) return;
+
+    const handleMutation = (slot) => {
+      const raw = slot.textContent || '';
+      const hasJunk = slot.children.length > 0 || /[\r\n]/.test(raw);
+      const clean = normalizeSingleLine(raw);
+
+      if (clean.trim() === '') {
+        if (slot.childNodes.length > 0) {
+          slot.textContent = '';
+        }
+        setSlotState(slot, { untouched: false, empty: true });
+      } else {
+        if (hasJunk) {
+          slot.textContent = clean;
+          placeCaretAtEnd(slot);
+        }
+        setSlotState(slot, { untouched: false, empty: false });
+      }
+
+      if (onChange) onChange();
+    };
+
+    container.addEventListener('focusin', (event) => {
+      const slot = event.target instanceof Element ? event.target.closest('.prompt-slot') : null;
+      if (!slot) return;
+      if (slot.dataset.untouched === 'true') {
+        selectSlotContents(slot);
+      }
+    });
+
+    container.addEventListener('mouseup', (event) => {
+      const slot = event.target instanceof Element ? event.target.closest('.prompt-slot') : null;
+      if (!slot) return;
+      if (slot.dataset.untouched === 'true') {
+        event.preventDefault();
+        selectSlotContents(slot);
+      }
+    });
+
+    container.addEventListener('beforeinput', (event) => {
+      const slot = event.target instanceof Element ? event.target.closest('.prompt-slot') : null;
+      if (!slot) return;
+      if (event.inputType === 'insertParagraph' || event.inputType === 'insertLineBreak') {
+        event.preventDefault();
+      }
+    });
+
+    container.addEventListener('keydown', (event) => {
+      const slot = event.target instanceof Element ? event.target.closest('.prompt-slot') : null;
+      if (!slot) return;
+
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        const slots = Array.from(container.querySelectorAll('.prompt-slot'));
+        const idx = slots.indexOf(slot);
+        if (idx >= 0 && idx + 1 < slots.length) {
+          slots[idx + 1].focus();
+        } else {
+          slot.blur();
+        }
+        return;
+      }
+
+      if (event.key === 'Escape') {
+        slot.blur();
+      }
+    });
+
+    container.addEventListener('paste', (event) => {
+      const slot = event.target instanceof Element ? event.target.closest('.prompt-slot') : null;
+      if (!slot) return;
+      event.preventDefault();
+      const raw = (event.clipboardData || window.clipboardData)?.getData('text/plain') || '';
+      const clean = normalizeSingleLine(raw).trim();
+      insertPlainTextAtSelection(slot, clean);
+      handleMutation(slot);
+    });
+
+    container.addEventListener('input', (event) => {
+      const slot = event.target instanceof Element ? event.target.closest('.prompt-slot') : null;
+      if (!slot) return;
+      handleMutation(slot);
+    });
+
+    container.addEventListener('focusout', (event) => {
+      const slot = event.target instanceof Element ? event.target.closest('.prompt-slot') : null;
+      if (!slot) return;
+      const clean = normalizeSingleLine(slot.textContent).trim();
+      if (!clean) {
+        slot.textContent = slot.dataset.placeholder || '';
+        setSlotState(slot, { untouched: true, empty: false });
+      } else if (slot.dataset.untouched === 'false' && slot.textContent !== clean) {
+        slot.textContent = clean;
+      }
+      if (onChange) onChange();
     });
   };
 
@@ -363,8 +560,7 @@
 
     const key = getPromptKey(item);
     const saved = editedPrompts.get(key);
-    const formattedPrompt = saved !== undefined ? saved : content.prompt;
-    renderHighlightedPrompt(detailPromptText, formattedPrompt);
+    renderHighlightedPrompt(detailPromptText, content.prompt, saved);
     renderExampleBlocks(detailExampleText, content.example);
   };
 
@@ -417,10 +613,10 @@
   });
 
   if (detailPromptText) {
-    detailPromptText.addEventListener('input', () => {
+    bindPromptSlotEvents(detailPromptText, () => {
       const item = PROMPTS.find((p) => p.id === activePromptId) || PROMPTS[0];
       if (!item) return;
-      editedPrompts.set(getPromptKey(item), getLivePromptText(detailPromptText));
+      editedPrompts.set(getPromptKey(item), collectSlotStates(detailPromptText));
     });
   }
 
@@ -459,6 +655,7 @@
 
   if (guidePromptEl && initialGuideText) {
     renderHighlightedPrompt(guidePromptEl, initialGuideText);
+    bindPromptSlotEvents(guidePromptEl);
   }
 
   if (copyGuideBtn && guidePromptEl) {
